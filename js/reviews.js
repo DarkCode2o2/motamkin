@@ -47,7 +47,7 @@ class ReviewsSystem {
     renderMarquee(reviews) {
         const track = document.querySelector('.reviews-marquee-track');
         if (!track) return;
-        console.log(reviews)
+
         // Duplicate reviews for seamless loop
         const duplicatedReviews = [...reviews, ...reviews];
         
@@ -63,7 +63,7 @@ class ReviewsSystem {
         const name = this.escapeHtml(review.name);
         
         return `
-            <div class="review-card-marquee fade-in">
+            <div class="review-card-marquee">
                 <div class="review-card-header">
                     <div class="review-card-name">${name}</div>
                     <div class="review-card-stars">${stars}</div>

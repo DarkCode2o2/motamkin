@@ -108,10 +108,6 @@ echo generate_review_schema('elite');
                             <?= $safeNumber ?>
                         </h2>
 
-                        <?php if ($isSold): ?>
-                            <span class="sold-badge">مباع</span>
-                        <?php endif; ?>
-
                     </div>
 
                     <meta itemprop="description"
@@ -121,6 +117,12 @@ echo generate_review_schema('elite');
 
                 <div class="action-side">
 
+
+                    <?php if ($isSold) {?>
+                        <div class="sold-overlay">
+                            <img src="images/Firefly.png" alt="">
+                        </div>
+                    <?php }else {?>
                     <div class="price"
                         itemprop="offers"
                         itemscope
@@ -136,17 +138,11 @@ echo generate_review_schema('elite');
                         <link itemprop="availability"
                             href="https://schema.org/<?= $isSold ? 'OutOfStock' : 'InStock' ?>">
 
-                    </div>
 
-                     <?php if ($isSold) {?>
-                        <div class="sold-overlay">
-                            <span class="sold-ribbon">تم البيع</span>
-                        </div>
-                    <?php }else {?>
+                    </div>
                         <a href="https://wa.me/+966500550950?text=<?php echo urlencode($buyLink)?>" target="_blank" rel="noopener" class="whatsapp-btn" aria-label="حجز طقم أرقام عبر واتساب">حجز عبر الواتساب <i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
 
                     <?php } ?>
-
                 </div>
 
             </article>
@@ -216,5 +212,7 @@ echo generate_review_schema('elite');
 </main>
 <?php include "footer.php";?>   
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="<?php echo BASE_URL?>/js/main.js"></script>
+
 </body>
 </html>

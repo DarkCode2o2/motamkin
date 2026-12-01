@@ -151,14 +151,11 @@
 .reviews-marquee-track {
     display: flex;
     gap: var(--review-space-lg);
-    animation: marqueeScroll 60s linear infinite;
+    animation: marqueeScroll 30s linear infinite;
     width: max-content;
     direction: rtl;
 }
 
-.reviews-marquee-track:hover {
-    animation-play-state: paused;
-}
 
 @keyframes marqueeScroll {
     0% {
@@ -197,13 +194,6 @@
         transparent 70%
     );
     pointer-events: none;
-}
-
-.review-card-marquee:hover {
-    transform: translateY(-4px);
-    border-color: var(--review-border-glow);
-    box-shadow: var(--review-shadow-glow);
-    background: rgba(255, 255, 255, 0.06);
 }
 
 .review-card-header {

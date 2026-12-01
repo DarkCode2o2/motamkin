@@ -30,9 +30,18 @@
     if (isset($_POST['number'])) {
       $num = str_replace(' ', '', htmlspecialchars($_POST['number']));
 
-      $stmt = $con->prepare("SELECT * FROM numbers WHERE number LIKE ?");
+      $sql = 'SELECT * FROM numbers WHERE number LIKE ?';
+      $params = ['%' . $num . '%'];
+
+      if($_SESSION['role'] != 0) {
+        $sql .= ' AND user_id = ?';
+        $params[] = $_SESSION['user_id'];
+      }
+
       try {
-        $stmt->execute(['%'. $num . '%']);
+        $stmt = $con->prepare($sql);
+
+        $stmt->execute($params);
 
         $numbers = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -101,6 +110,7 @@
             <th scope="col">الرقم</th>
             <th scope="col">السعر</th>
             <th scope="col">التصنيف</th>
+            <th scope="col">الحالة</th>
             <th scope="col">تحكم</th>
           </tr>
         </thead>
@@ -117,12 +127,8 @@
                   ?></td>
                 <td><?php echo $number['price']?></td>
                 <td><?php echo categoryNameToNumber($number['category'], true)?></td>
-
-                <td rowspan="2" class="d-flex justify-content-between align-items-center">
-                  <a href="../admin/edit_number.php?id=<?php echo $number['id'] ?>" class="text-decoration-none">
-                      <i class="fa-solid fa-pen-to-square text-primary "></i>
-                  </a>
-                  <form method="POST">
+                <td>
+                   <form method="POST">
                       <input type="hidden" name="number_id" value="<?= $number['id'] ?>">
 
                       <?php if($number['status']) { ?>
@@ -136,6 +142,11 @@
                       <?php } ?>
 
                   </form>
+                </td>
+                <td rowspan="2" class="d-flex justify-content-between align-items-center">
+                  <a href="../admin/edit_number.php?id=<?php echo $number['id'] ?>" class="text-decoration-none">
+                      <i class="fa-solid fa-pen-to-square text-primary "></i>
+                  </a>
                   <a href="../admin/delete_number.php?id=<?php echo $number['id'] ?>"
                     onclick="return confirm('هل أنت متأكد من حذف هذا الرقم؟');">                  
                     <i class="fa-solid fa-trash text-danger"></i>

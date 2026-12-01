@@ -91,7 +91,7 @@ echo generate_review_schema('bundle');
 
         ?>
 
-            <article
+<article
                 class="box-card <?= $isSold ? 'is-sold' : '' ?>"
                 
                 itemprop="itemListElement"
@@ -101,15 +101,10 @@ echo generate_review_schema('bundle');
                 <div class="info-side">
 
                     <div class="number-heading">
-
                         <h2 class="phone-number display-number" dir="ltr" itemprop="name">
                             <p><?php echo $number['number'] ?></p>
                             <p><?php echo $number['number_two'] ?></p>
                         </h2>
-
-                        <?php if ($isSold): ?>
-                            <span class="sold-badge">مباع</span>
-                        <?php endif; ?>
 
                     </div>
 
@@ -120,6 +115,12 @@ echo generate_review_schema('bundle');
 
                 <div class="action-side">
 
+
+                    <?php if ($isSold) {?>
+                        <div class="sold-overlay">
+                            <img src="images/Firefly.png" alt="">
+                        </div>
+                    <?php }else {?>
                     <div class="price"
                         itemprop="offers"
                         itemscope
@@ -135,20 +136,14 @@ echo generate_review_schema('bundle');
                         <link itemprop="availability"
                             href="https://schema.org/<?= $isSold ? 'OutOfStock' : 'InStock' ?>">
 
-                    </div>
 
-                     <?php if ($isSold) {?>
-                        <div class="sold-overlay">
-                            <span class="sold-ribbon">تم البيع</span>
-                        </div>
-                    <?php }else {?>
+                    </div>
                         <a href="https://wa.me/+966500550950?text=<?php echo urlencode($buyLink)?>" target="_blank" rel="noopener" class="whatsapp-btn" aria-label="حجز طقم أرقام عبر واتساب">حجز عبر الواتساب <i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
 
                     <?php } ?>
-
                 </div>
 
-                </article>
+            </article>
 
             <?php endforeach; ?>
 
@@ -215,5 +210,6 @@ echo generate_review_schema('bundle');
 
 <?php include "footer.php";?>   
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="<?php echo BASE_URL?>/js/main.js"></script>
 </body>
 </html>

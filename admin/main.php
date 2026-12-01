@@ -63,7 +63,7 @@ $lastSegment = basename(rtrim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), 
                   <a
                     class="nav-link d-flex align-items-center gap-2 <?php echo isCurrentUrl('admin')?>"
                     aria-current="page"
-                    href="/admin"
+                    href="../admin"
                   >
                     <i class="fa-solid fa-house-chimney"></i>
                     الرئيسية
@@ -178,7 +178,7 @@ $lastSegment = basename(rtrim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), 
             <div class="page-title d-flex gap-5 justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
               <h3><?php echo $pageTitle  ?? '' ?></h3>
               
-              <?php if (!isset($_GET['user']) && $lastSegment == 'users.php' ||  $lastSegment == 'numbers.php'):?>
+              <?php if (!isset($_GET['user']) && $lastSegment == 'users.php' ||  $lastSegment == 'numbers.php' || $lastSegment == 'admin' || $lastSegment == 'index.php'):?>
                   <form method="POST" role="search" class="search-form"> 
                     <input type="search" required name="number" autofocus class="form-control w-100" placeholder="بحث عن رقم...." aria-label="Search">
                     <button type="submit">بحث</button>

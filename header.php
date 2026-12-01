@@ -37,24 +37,14 @@
 
 <nav class="navbar navbar-expand-md navbar-light fixed-top bg-light number-page-header">
       <div class="container-fluid">
-        <a class="navbar-brand d-none"  href="/">
+        <a class="navbar-brand d-none"  href="<?php echo BASE_URL ?>">
             <img src="images/icon.png" alt="شعار المتكن للأرقام المميزة - متجر أرقام جوالات مميزة في السعودية" width="40" height="40">
         </a>
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarCollapse"
-          aria-controls="navbarCollapse"
-          aria-expanded="false"
-          aria-label="القائمة الرئيسية"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
+
         <div class="collapse navbar-collapse" id="navbarCollapse">
           <ul class="navbar-nav me-auto mb-2 mb-md-0 w-100 justify-content-center">
             <li class="nav-item">
-              <a class="nav-link <?php echo isCurrentUrl('/')?>" aria-current="page" href="/">الرئيسية</a>
+              <a class="nav-link <?php echo isCurrentUrl('/')?>" aria-current="page" href="<?php echo BASE_URL?>">الرئيسية</a>
             </li>
             <li class="nav-item">
               <a class="nav-link <?php echo isCurrentUrl('economic.php')?>" href="economic.php">الأرقام الاقتصادية</a>
@@ -73,5 +63,59 @@
             </li>
           </ul>
         </div>
+       <div>
+         <div class="global-search">
+
+          <button type="button" class="search-toggle" id="searchToggle">
+              <span>البحث عن رقم</span>
+              <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+
+          <div class="search-dropdown" id="searchDropdown">
+
+              <form action="/motamkin/search.php" method="GET" class="search-form">
+
+                  <input
+                      type="search"
+                      name="q"
+                      id="globalSearchInput"
+                      placeholder="اكتب الرقم الذي تبحث عنه..."
+                      autocomplete="off"
+                  >
+
+                  <button type="submit">
+                      <i class="fa-solid fa-search"></i>
+                  </button>
+
+              </form>
+
+              <div class="search-results" id="searchResults">
+                  <div class="search-hint">
+                      اكتب رقم الهاتف للبحث
+                  </div>
+              </div>
+
+              <a href="/motamkin/search.php" class="all-results" id="allResults">
+                  عرض جميع نتائج البحث
+                  <i class="fa-solid fa-arrow-left"></i>
+              </a>
+
+          </div>
+
+        </div>
+        <button
+          class="navbar-toggler"
+          id="navbartoggler"
+          onclick="isnavbartoggleclicked()"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarCollapse"
+          aria-controls="navbarCollapse"
+          aria-expanded="false"
+          aria-label="القائمة الرئيسية"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+       </div>
       </div>
     </nav>

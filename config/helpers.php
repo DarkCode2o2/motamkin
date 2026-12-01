@@ -1,6 +1,14 @@
 <?php 
-include_once $_SERVER['DOCUMENT_ROOT'] . "/motamkin/connect.php";
 
+$host = $_SERVER['HTTP_HOST'];
+
+if ($host === 'localhost' || str_starts_with($host, 'localhost:')) {
+    define('BASE_URL', '/motamkin');
+} else {
+    define('BASE_URL', '');
+}
+
+include_once $_SERVER['DOCUMENT_ROOT'] . BASE_URL . "/connect.php";
 
 
 function getData($table, $column = null, $value = null, $filters = null, $all = false) {
@@ -38,8 +46,14 @@ function printOut( $num) {
 
 function user_numbers($column = null, $value = null, $user_id = null, $filter = null) {
     global $con;
-    $stmt = $con->prepare("SELECT * FROM numbers WHERE $column = ? AND user_id = ? $filter");
-    $stmt->execute([$value, $user_id]);
+    if($user_id) {
+        $stmt = $con->prepare("SELECT * FROM numbers WHERE $column = ? AND user_id = ? $filter");
+        $stmt->execute([$value, $user_id]);
+    }else {
+        $stmt = $con->prepare("SELECT * FROM numbers WHERE $column = ? $filter");
+        $stmt->execute([$value]);
+    }
+
     $data = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     return $data;
@@ -101,8 +115,8 @@ function checkToken() {
 
 function getCount(string $table, $user_id) {
     global $con;
-    $stmt = $con->prepare("SELECT COUNT(*) FROM $table WHERE user_id = ?");
-    $stmt->execute([$user_id]);
+    $stmt = $con->prepare("SELECT COUNT(*) FROM $table WHERE (0 = ? OR user_id = ?)");
+    $stmt->execute([$_SESSION['role'], $user_id]);
     $count = $stmt->fetchColumn();
 
     return $count;

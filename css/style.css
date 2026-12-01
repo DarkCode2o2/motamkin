@@ -948,24 +948,29 @@ h2 {
     isolation: isolate;
 }
 
+.box-card.is-sold h2 {
+    filter:blur(3px);
+    -webkit-user-select: none;
+    user-select: none;  
+}
+
+
 /* طبقة التظليل */
 .sold-overlay {
     position: absolute;
-    inset: 0;
+    left: 15px;
+    top: 20px;
     z-index: 10;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: rgba(35, 25, 18, 0.38);
-    backdrop-filter: blur(2px);
-
-    border-radius: inherit;
-    pointer-events: none;
 }
 
-/* الشريط القطري */
+
+.sold-overlay img {
+    width: 80px;
+    height: 80px;
+}
+
+
+/* الشريط القطري
 .sold-ribbon {
     position: absolute;
 
@@ -999,7 +1004,7 @@ h2 {
         inset 0 1px 3px rgba(255,255,255,.15);
 
     text-shadow: 0 1px 3px rgba(0,0,0,.3);
-}
+} */
 
 /* منع التفاعل مع البطاقة المباعة */
 .box-card.is-sold {
@@ -1024,6 +1029,23 @@ h2 {
 
 }
 
+.number-page-header .navbar-toggler {
+    border: none;
+    margin-right: 10px;
+    transition: .3s;
+    padding: 9px 12px;
+}
+
+.number-page-header .navbar-toggler:focus {
+    outline: none;
+    border: none;
+    color: transparent;
+}
+
+.number-page-header .navbar-toggler:hover, .number-page-header .navbar-toggler.active{
+    background-color: white;
+}
+
 @media (max-width: 767px) {
     .number-page-header {
         padding: 10px 0;
@@ -1031,9 +1053,22 @@ h2 {
     .number-page-header .navbar-brand {
         display: block !important;
     }
+
+    .navbar .container-fluid {
+        position: relative;
+    }
+
+    .navbar-collapse {
+        position: absolute;
+        width: 100%;
+        right: 0;
+        top: 70px;
+        background-color: var(--primary-color);
+        padding: 0 10px;
+    }
 }
 .number-page-header ul li {
-    font-size: 20px;
+    font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
     font-weight: 600;
 }
 
@@ -1169,6 +1204,7 @@ h2 {
     font-size: 1.50rem;
     margin-bottom: 8px;
 }
+
 
 
 .number-page-content.economic .boxes-card .box-card {
@@ -1924,3 +1960,271 @@ footer .btn-premium:hover {
 
 
 /* End Footer */
+
+
+/* Start Number Search  */
+
+.global-search {
+    position: relative;
+    display: inline-block;
+    z-index: 1000;
+}
+
+.search-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    background: #fff;
+    color: #333;
+    cursor: pointer;
+    font-family: inherit;
+    transition: .2s;
+}
+
+.search-toggle:hover {
+    border-color: #d4a373;
+    color: #b9824d;
+}
+
+.search-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    width: min(350px, calc(100vw - 30px));
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.12);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: .2s;
+}
+
+@media (max-width: 500px) {
+    .search-dropdown {
+        width: 95%;
+        position: fixed;
+        left: 0;
+        margin: 0 2.5%;
+    }
+}
+
+.search-dropdown.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.global-search .search-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+}
+
+.global-search .search-form input {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+}
+
+.global-search .search-form button {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 8px;
+    background: #d4a373;
+    color: white;
+    cursor: pointer;
+}
+
+.search-results {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-top: 10px;
+}
+
+.search-result {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 10px;
+    border-bottom: 1px solid #f1f1f1;
+    color: #333;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.search-result:hover {
+    background: #faf5ef;
+    color: #b9824d;
+}
+
+.search-result:last-child {
+    border-bottom: none;
+}
+
+.search-hint,
+.search-empty {
+    padding: 20px 10px;
+    text-align: center;
+    color: #999;
+    font-size: 13px;
+}
+
+.all-results {
+    display: block;
+    padding: 12px 8px 5px;
+    margin-top: 5px;
+    border-top: 1px solid #eee;
+    text-align: center;
+    color: #b9824d;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+@media (max-width: 480px) {
+    .search-dropdown {
+        right: auto;
+        left: 0;
+    }
+}
+
+/* End Number Search  */
+
+
+/* Start Show Number  */
+
+.number-details-container {
+    width: min(600px, 92%);
+    margin: 120px auto 60px;
+}
+
+.number-details-card {
+    position: relative;
+    padding: 35px 25px;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.05);
+    text-align: center;
+}
+
+.number-status {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+.number-status.available {
+    background: #e7f6ec;
+    color: #23834b;
+}
+
+.number-status.sold {
+    background: #fce8e8;
+    color: #c0392b;
+}
+
+.number-label {
+    display: block;
+    color: #999;
+    font-size: 14px;
+}
+
+.number-value {
+    margin: 15px 0 30px;
+    font-size: clamp(25px, 6vw, 38px);
+    color: #333;
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+.number-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+
+.number-price span,
+.number-info span {
+    color: #888;
+    font-size: 14px;
+}
+
+.number-price strong {
+    color: #b9824d;
+    font-size: 22px;
+}
+
+.number-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px 0;
+}
+
+.number-info div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.number-info .number-card {
+    color: white;
+    font-size: 14px;
+    padding: 6px;
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+
+.number-info .number-card.economic {background-color: var(--economic-number)}
+.number-info .number-card.special {background-color: var(--special-number)}
+.number-info .number-card.elite {background-color: var(--elite-number)}
+.number-info .number-card.vip {background-color: var(--vip-number)}
+.number-info .number-card.bundle {background-color: var(--bundle-number)}
+
+.contact-button {
+    display: block;
+    padding: 15px;
+    margin-top: 20px;
+    background: #d4a373;
+    color: #fff;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.contact-button:hover {
+    background: #bd8958;
+}
+
+.sold-message {
+    margin-top: 20px;
+    padding: 15px;
+    background: #fce8e8;
+    color: #c0392b;
+    border-radius: 12px;
+}
+
+/* End Show Number  */

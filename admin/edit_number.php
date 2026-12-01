@@ -4,11 +4,15 @@
     include_once '../config/helpers.php'; 
     $id = htmlspecialchars($_GET['id']);
     
-    $numberData = user_numbers('id', $id, $_SESSION['user_id'])[0];
+    if($_SESSION['role'] != 0) {
+      $numberData = user_numbers('id', $id, $_SESSION['user_id'])[0];
+    }else {
+      $numberData = user_numbers('id', $id)[0];
+    }
 
     $numberCol = getData('numbers', 'user_id', $_SESSION['user_id']);
     
-    if($_SESSION['role'] == 0 || $number['user_id'] == $_SESSION['user_id']) {
+    if($_SESSION['role'] == 0 || $numberCol['user_id'] == $_SESSION['user_id']) {
       if($_SERVER['REQUEST_METHOD'] == 'POST') {
         $category = htmlspecialchars($_POST['category']);
         $number = htmlspecialchars($_POST['number']);
@@ -49,7 +53,7 @@
   $pageTitle = "تعديل الرقم";
 
 
-    if($numberData){
+  if($numberData){
     $catNumber = categoryNameToNumber($numberData['category'])
 ?>      
     <form action="" method="post" class="add-form mt-4 text-start bg-light-subtle p-4 rounded">

@@ -50,6 +50,8 @@ a, h3, td, th {
     outline: none;
 }
 
+
+
 /* التأكد من أن الروابط التي تعمل كأزرار لا تأخذ خلفية غريبة */
 a {
     text-decoration: none;
